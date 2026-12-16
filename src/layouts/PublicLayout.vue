@@ -3,6 +3,8 @@ import { ref, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import AppNavbar from '../components/AppNavbar.vue'
 import AppFooter from '../components/AppFooter.vue'
+import BotonWhatsApp from '../components/BotonWhatsApp.vue'
+import { empresa } from '../data/empresa'
 
 const route = useRoute()
 const contenido = ref(null)
@@ -26,6 +28,8 @@ watch(
     <RouterView />
   </main>
   <AppFooter />
+  <!-- Botón flotante de WhatsApp, visible en todas las páginas públicas -->
+  <BotonWhatsApp flotante :numero="empresa.whatsapp[0]" />
 </template>
 
 <style scoped>

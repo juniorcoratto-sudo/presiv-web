@@ -8,8 +8,27 @@ export const empresa = {
   ubicacion: 'San Ignacio de Velasco, Santa Cruz, Bolivia',
   direccion: 'Calle Rudecindo Mendia, barrio 27 de Mayo, San Ignacio de Velasco',
   telefonos: ['76076182', '76388384'],
+  // Ambos números tienen WhatsApp (confirmado por la empresa)
+  whatsapp: ['76076182', '76388384'],
   correo: 'welingtonpcj@hotmail.com',
 }
+
+// Código de país de Bolivia para enlaces tel: y WhatsApp
+const CODIGO_PAIS = '591'
+
+export function enlaceTelefono(numero) {
+  return `tel:+${CODIGO_PAIS}${numero}`
+}
+
+// Abre WhatsApp con un mensaje inicial ya escrito
+export function enlaceWhatsApp(numero, mensaje = 'Hola PRESIV, quisiera información sobre sus servicios.') {
+  return `https://wa.me/${CODIGO_PAIS}${numero}?text=${encodeURIComponent(mensaje)}`
+}
+
+// Búsqueda de la dirección en Google Maps (sin incrustar un mapa: carga más rápido)
+export const enlaceMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  'Calle Rudecindo Mendia, San Ignacio de Velasco, Bolivia',
+)}`
 
 // Enlaces del menú público (los usan Navbar y Footer)
 export const enlacesMenu = [

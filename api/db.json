@@ -6,39 +6,44 @@
       "descripcion": "Retiro de árboles, arbustos y raíces para habilitar el terreno.",
       "imagen": "/img/oruga-implemento-desmonte.jpg",
       "imagenReferencial": false,
-      "orden": 1
+      "orden": 1,
+      "imagenCredito": ""
     },
     {
       "id": 2,
       "nombre": "Romplaneo y nivelación",
       "descripcion": "Emparejado de la superficie para dejarla lista para su uso.",
-      "imagen": "/img/obra-nivelacion.jpg",
-      "imagenReferencial": false,
-      "orden": 2
+      "imagen": "/img/referencial/nivelacion-referencial.jpg",
+      "imagenReferencial": true,
+      "orden": 2,
+      "imagenCredito": "Constanzo Bridgett, U.S. Fish and Wildlife Service. Dominio público. Wikimedia Commons"
     },
     {
       "id": 3,
       "nombre": "Movimiento de tierras",
       "descripcion": "Corte, relleno y traslado de tierra según lo que requiera la obra.",
-      "imagen": "",
-      "imagenReferencial": false,
-      "orden": 3
+      "imagen": "/img/referencial/movimiento-tierras-referencial.jpg",
+      "imagenReferencial": true,
+      "orden": 3,
+      "imagenCredito": "Tech. Sgt. Bethany Rizor, U.S. Air National Guard. Dominio público. Wikimedia Commons"
     },
     {
       "id": 4,
       "nombre": "Apertura de caminos",
       "descripcion": "Trazado y habilitación de caminos de acceso a predios.",
-      "imagen": "",
-      "imagenReferencial": false,
-      "orden": 4
+      "imagen": "/img/referencial/camino-referencial.jpg",
+      "imagenReferencial": true,
+      "orden": 4,
+      "imagenCredito": "Cmoffroad. CC0. Wikimedia Commons"
     },
     {
       "id": 5,
       "nombre": "Limpieza de terrenos",
       "descripcion": "Despeje de restos y vegetación para dejar el área limpia.",
-      "imagen": "",
+      "imagen": "/img/obra-nivelacion.jpg",
       "imagenReferencial": false,
-      "orden": 5
+      "orden": 5,
+      "imagenCredito": ""
     },
     {
       "id": 6,
@@ -46,7 +51,8 @@
       "descripcion": "Acondicionamiento del suelo para siembra y producción.",
       "imagen": "/img/tractor-verde.jpg",
       "imagenReferencial": false,
-      "orden": 6
+      "orden": 6,
+      "imagenCredito": ""
     }
   ],
   "maquinarias": [
@@ -101,6 +107,17 @@
       "disponibilidad": ""
     }
   ],
-  "proyectos": [],
+  "proyectos": [
+    {
+      "id": 1,
+      "nombre": "Limpieza de terreno junto a un colegio",
+      "ubicacion": "San Ignacio de Velasco (zona urbana)",
+      "servicio": "Limpieza de terrenos",
+      "descripcion": "Limpieza de un terreno urbano ubicado al lado de un colegio, trabajado con oruga.",
+      "fotos": [
+        "/img/obra-nivelacion.jpg"
+      ]
+    }
+  ],
   "cotizaciones": []
 }

@@ -43,7 +43,7 @@ Cada recurso admite las mismas operaciones:
 
 ## Campos de cada recurso
 
-**servicios**: `id`, `nombre`, `descripcion`, `imagen`, `imagenReferencial` (true si la foto es ilustrativa), `orden`
+**servicios**: `id`, `nombre`, `descripcion`, `imagen`, `imagenReferencial` (true si la foto es ilustrativa), `imagenCredito` (autor y licencia de la imagen referencial), `orden`
 
 **maquinarias**: `id`, `nombre`, `tipo` (Oruga, Tractor, Implemento), `marca`, `modelo`, `descripcion`, `foto`, `disponibilidad`
 Los campos vacíos (`""`) indican un dato todavía no confirmado; la interfaz no los muestra.

@@ -5,14 +5,24 @@ import { computed, onMounted } from 'vue'
 import { usePeticion } from '../composables/usePeticion'
 import { serviceService } from '../services/serviceService'
 import { machineryService } from '../services/machineryService'
+import { projectService } from '../services/projectService'
 import EstadoPeticion from '../components/EstadoPeticion.vue'
+import ProjectCard from '../components/ProjectCard.vue'
+import BotonWhatsApp from '../components/BotonWhatsApp.vue'
+import { empresa, enlaceTelefono } from '../data/empresa'
 
 const servicios = usePeticion(() => serviceService.listar(), { valorInicial: [] })
 const maquinas = usePeticion(() => machineryService.listar(), { valorInicial: [] })
+// Proyectos destacados: los 3 más recientes (id mayor primero)
+const proyectos = usePeticion(
+  () => projectService.listar({ _sort: 'id', _order: 'desc', _limit: 3 }),
+  { valorInicial: [] },
+)
 
 onMounted(() => {
   servicios.ejecutar()
   maquinas.ejecutar()
+  proyectos.ejecutar()
 })
 
 // Foto de respaldo por tipo, mientras cada equipo no tenga su propia foto.
@@ -152,7 +162,48 @@ const grupos = computed(() => {
     </div>
   </section>
 
-  <!-- 5. Llamado a la acción (texto oscuro sobre amarillo) -->
+  <!-- 5. Proyectos destacados: solo aparece cuando hay proyectos reales registrados -->
+  <section
+    v-if="proyectos.datos.value.length"
+    class="seccion"
+    aria-labelledby="proyectos-titulo"
+  >
+    <div class="contenedor">
+      <span class="antetitulo">Trabajos realizados</span>
+      <h2 id="proyectos-titulo" class="titulo-seccion">Proyectos destacados</h2>
+      <ul class="proyectos">
+        <li v-for="p in proyectos.datos.value" :key="p.id">
+          <ProjectCard :proyecto="p" />
+        </li>
+      </ul>
+      <RouterLink to="/proyectos" class="btn btn--oscuro enlace-mas">Ver todos los proyectos</RouterLink>
+    </div>
+  </section>
+
+  <!-- 6. Información de contacto -->
+  <section class="seccion seccion--gris" aria-labelledby="contacto-titulo">
+    <div class="contenedor">
+      <span class="antetitulo">Contacto directo</span>
+      <h2 id="contacto-titulo" class="titulo-seccion">Hablemos</h2>
+      <div class="contacto">
+        <div class="contacto__bloque">
+          <h3>Llámenos</h3>
+          <a v-for="t in empresa.telefonos" :key="t" :href="enlaceTelefono(t)" class="contacto__tel">{{ t }}</a>
+        </div>
+        <div class="contacto__bloque">
+          <h3>WhatsApp</h3>
+          <BotonWhatsApp :numero="empresa.whatsapp[0]" texto="Escribir por WhatsApp" />
+        </div>
+        <div class="contacto__bloque">
+          <h3>Visítenos</h3>
+          <p>{{ empresa.direccion }}</p>
+          <RouterLink to="/contacto" class="contacto__mas">Ver todos los datos de contacto</RouterLink>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Llamado a la acción (texto oscuro sobre amarillo) -->
   <section id="cotizar" class="seccion seccion--amarilla" aria-labelledby="cta-titulo">
     <div class="contenedor cta">
       <div>
@@ -325,6 +376,54 @@ const grupos = computed(() => {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border-bottom: 14px solid var(--c-amarillo);
+}
+
+/* ---------- Proyectos destacados ---------- */
+.proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+/* ---------- Contacto ---------- */
+.contacto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.contacto__bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-1);
+  padding: var(--esp-3);
+  background: var(--c-blanco);
+  border-top: 4px solid var(--c-tinta);
+}
+
+.contacto__bloque h3 {
+  margin: 0 0 var(--esp-1);
+}
+
+.contacto__bloque p {
+  margin: 0;
+  color: var(--c-acero);
+}
+
+.contacto__tel {
+  font-family: var(--f-titulos);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid var(--c-amarillo);
+}
+
+.contacto__mas {
+  margin-top: auto;
+  font-weight: 600;
 }
 
 .enlace-mas {

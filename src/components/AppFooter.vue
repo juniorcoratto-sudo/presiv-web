@@ -1,6 +1,6 @@
 <script setup>
 import LogoPresiv from './LogoPresiv.vue'
-import { empresa, enlacesMenu } from '../data/empresa'
+import { empresa, enlacesMenu, enlaceTelefono, enlaceWhatsApp } from '../data/empresa'
 
 const anio = new Date().getFullYear()
 
@@ -45,7 +45,8 @@ const servicios = [
         <h2 class="footer__titulo">Contacto</h2>
         <ul class="footer__lista">
           <li v-for="tel in empresa.telefonos" :key="tel">
-            <a :href="`tel:+591${tel}`">Tel. {{ tel }}</a>
+            <a :href="enlaceTelefono(tel)">Tel. {{ tel }}</a>
+            · <a :href="enlaceWhatsApp(tel)" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> al {{ tel }} (se abre en una pestaña nueva)</span></a>
           </li>
           <li><a :href="`mailto:${empresa.correo}`" class="footer__correo">{{ empresa.correo }}</a></li>
           <li>{{ empresa.direccion }}</li>
@@ -118,6 +119,13 @@ const servicios = [
 
 .footer__pie p {
   margin: 0;
+}
+
+/* Espacio extra para que el botón flotante de WhatsApp no tape el pie */
+@media (max-width: 700px) {
+  .footer__pie {
+    padding-bottom: 96px;
+  }
 }
 
 @media (min-width: 1000px) {
