@@ -1,32 +1,49 @@
 <script setup>
-// Boceto de la vista Inicio (etapa 3).
-// En la etapa 5 servicios y maquinaria vendrán de la API (JSON Server + Axios);
-// por ahora son datos locales para ver el diseño.
+// Vista Inicio. Servicios y maquinaria se cargan desde la API REST
+// (JSON Server) mediante los servicios de Axios de src/services.
+import { computed, onMounted } from 'vue'
+import { usePeticion } from '../composables/usePeticion'
+import { serviceService } from '../services/serviceService'
+import { machineryService } from '../services/machineryService'
+import EstadoPeticion from '../components/EstadoPeticion.vue'
 
-const servicios = [
-  { nombre: 'Desmontes', texto: 'Retiro de árboles, arbustos y raíces para habilitar el terreno.' },
-  { nombre: 'Romplaneo y nivelación', texto: 'Emparejado de la superficie para dejarla lista para su uso.' },
-  { nombre: 'Movimiento de tierras', texto: 'Corte, relleno y traslado de tierra según lo que requiera la obra.' },
-  { nombre: 'Apertura de caminos', texto: 'Trazado y habilitación de caminos de acceso a predios.' },
-  { nombre: 'Limpieza de terrenos', texto: 'Despeje de restos y vegetación para dejar el área limpia.' },
-  { nombre: 'Preparación de terrenos agrícolas', texto: 'Acondicionamiento del suelo para siembra y producción.' },
-]
+const servicios = usePeticion(() => serviceService.listar(), { valorInicial: [] })
+const maquinas = usePeticion(() => machineryService.listar(), { valorInicial: [] })
 
-// PROVISIONAL: marcas y modelos pendientes de confirmar con la empresa.
-const maquinaria = [
-  {
-    tipo: 'Orugas',
-    detalle: '1 oruga D50 y 2 orugas D14',
-    foto: '/img/oruga-amarilla-frente.jpg',
-    alt: 'Oruga amarilla con hoja topadora, vista de frente',
-  },
-  {
-    tipo: 'Tractores',
-    detalle: '1 tractor verde y 1 tractor azul Volvo',
-    foto: '/img/tractor-verde.jpg',
-    alt: 'Tractor verde en un camino de tierra junto a un cultivo',
-  },
-]
+onMounted(() => {
+  servicios.ejecutar()
+  maquinas.ejecutar()
+})
+
+// Foto de respaldo por tipo, mientras cada equipo no tenga su propia foto.
+// Solo fotos REALES de la empresa (la oruga amarilla es una de sus orugas).
+const fotoPorTipo = {
+  Oruga: { src: '/img/oruga-amarilla-frente.jpg', alt: 'Oruga amarilla de PRESIV con hoja topadora, vista de frente' },
+}
+
+const plural = { Oruga: 'Orugas', Tractor: 'Tractores', Implemento: 'Implementos' }
+
+// En Inicio se muestra un resumen agrupado por tipo: "2 × Oruga D14 · 1 × Oruga D50".
+// La lista completa, equipo por equipo, va en la página Maquinaria.
+const grupos = computed(() => {
+  const porTipo = new Map()
+  for (const m of maquinas.datos.value) {
+    if (!porTipo.has(m.tipo)) porTipo.set(m.tipo, [])
+    porTipo.get(m.tipo).push(m)
+  }
+
+  return [...porTipo].map(([tipo, lista]) => {
+    const conteo = {}
+    lista.forEach((m) => { conteo[m.nombre] = (conteo[m.nombre] || 0) + 1 })
+    const conFoto = lista.find((m) => m.foto)
+
+    return {
+      tipo: plural[tipo] || tipo,
+      detalle: Object.entries(conteo).map(([nombre, n]) => `${n} × ${nombre}`).join(' · '),
+      foto: conFoto ? { src: conFoto.foto, alt: conFoto.nombre } : fotoPorTipo[tipo] || null,
+    }
+  })
+})
 </script>
 
 <template>
@@ -40,13 +57,12 @@ const maquinaria = [
         San Ignacio de Velasco, Santa Cruz, Bolivia.
       </p>
       <div class="portada__acciones">
-        <!-- Los enlaces pasarán a <RouterLink> en la etapa 4 -->
-        <a href="#cotizar" class="btn btn--primario">Solicitar cotización</a>
-        <a href="#servicios" class="btn btn--contorno">Ver servicios</a>
+        <RouterLink to="/cotizar" class="btn btn--primario">Solicitar cotización</RouterLink>
+        <RouterLink to="/servicios" class="btn btn--contorno">Ver servicios</RouterLink>
       </div>
     </div>
     <!-- Franja tipo "huella de oruga", el mismo motivo del logo -->
-    <div class="huella" aria-hidden="true"></div>
+    <div class="huella-oruga" aria-hidden="true"></div>
   </section>
 
   <!-- 2. Servicios: foto grande + lista numerada -->
@@ -69,15 +85,23 @@ const maquinaria = [
           Trabajamos para productores agrícolas, propietarios de terrenos,
           empresas constructoras y particulares.
         </p>
-        <ol class="servicios__lista">
-          <li v-for="(s, i) in servicios" :key="s.nombre" class="servicio">
-            <span class="servicio__numero" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-            <div>
-              <h3>{{ s.nombre }}</h3>
-              <p>{{ s.texto }}</p>
-            </div>
-          </li>
-        </ol>
+        <EstadoPeticion
+          :cargando="servicios.cargando.value"
+          :error="servicios.error.value"
+          :vacio="servicios.datos.value.length === 0"
+          texto-cargando="Cargando servicios…"
+          @reintentar="servicios.ejecutar()"
+        >
+          <ol class="servicios__lista">
+            <li v-for="(s, i) in servicios.datos.value" :key="s.id" class="servicio">
+              <span class="servicio__numero" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <div>
+                <h3>{{ s.nombre }}</h3>
+                <p>{{ s.descripcion }}</p>
+              </div>
+            </li>
+          </ol>
+        </EstadoPeticion>
       </div>
     </div>
   </section>
@@ -87,15 +111,27 @@ const maquinaria = [
     <div class="contenedor">
       <span class="antetitulo">Equipo de trabajo</span>
       <h2 id="maquinaria-titulo" class="titulo-seccion">Maquinaria</h2>
-      <ul class="maquinaria">
-        <li v-for="m in maquinaria" :key="m.tipo" class="maquina">
-          <img :src="m.foto" :alt="m.alt" loading="lazy" class="maquina__foto" />
-          <div class="maquina__info">
-            <h3>{{ m.tipo }}</h3>
-            <p>{{ m.detalle }}</p>
-          </div>
-        </li>
-      </ul>
+      <EstadoPeticion
+        :cargando="maquinas.cargando.value"
+        :error="maquinas.error.value"
+        :vacio="grupos.length === 0"
+        texto-cargando="Cargando maquinaria…"
+        @reintentar="maquinas.ejecutar()"
+      >
+        <ul class="maquinaria">
+          <li v-for="g in grupos" :key="g.tipo" class="maquina">
+            <img v-if="g.foto" :src="g.foto.src" :alt="g.foto.alt" loading="lazy" class="maquina__foto" />
+            <div v-else class="maquina__foto maquina__sin-foto">
+              <span>Fotografía próximamente</span>
+            </div>
+            <div class="maquina__info">
+              <h3>{{ g.tipo }}</h3>
+              <p>{{ g.detalle }}</p>
+            </div>
+          </li>
+        </ul>
+      </EstadoPeticion>
+      <RouterLink to="/maquinaria" class="btn btn--oscuro enlace-mas">Ver toda la maquinaria</RouterLink>
     </div>
   </section>
 
@@ -123,7 +159,7 @@ const maquinaria = [
         <h2 id="cta-titulo">¿Tiene un terreno que preparar?</h2>
         <p>Cuéntenos qué necesita y le enviamos una cotización.</p>
       </div>
-      <a href="#cotizar" class="btn btn--oscuro">Solicitar cotización</a>
+      <RouterLink to="/cotizar" class="btn btn--oscuro">Solicitar cotización</RouterLink>
     </div>
   </section>
 </template>
@@ -170,20 +206,6 @@ const maquinaria = [
   flex-wrap: wrap;
   gap: var(--esp-2);
   margin-top: var(--esp-4);
-}
-
-/* Bloques amarillos separados, como las zapatas de una oruga */
-.huella {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 14px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--c-amarillo) 0 36px,
-    var(--c-tinta) 36px 44px
-  );
 }
 
 /* ---------- Servicios ---------- */
@@ -246,7 +268,8 @@ const maquinaria = [
 }
 
 .servicio__numero {
-  flex: 0 0 auto;
+  flex: 0 0 2.2rem; /* ancho fijo: así todos los títulos quedan alineados */
+  font-variant-numeric: tabular-nums;
   font-family: var(--f-titulos);
   font-size: 1.375rem;
   font-weight: 800;
@@ -288,6 +311,24 @@ const maquinaria = [
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 40%;
+}
+
+/* Espacio para la foto cuando aún no hay una real del equipo */
+.maquina__sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-tinta);
+  color: var(--c-gris);
+  font-family: var(--f-titulos);
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 14px solid var(--c-amarillo);
+}
+
+.enlace-mas {
+  margin-top: var(--esp-4);
 }
 
 .maquina__info {
@@ -356,7 +397,7 @@ const maquinaria = [
 
 @media (max-width: 600px) {
   .portada {
-    min-height: 74vh;
+    min-height: min(74vh, 600px);
     padding-block: var(--esp-5) calc(var(--esp-5) + 14px);
   }
 

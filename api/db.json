@@ -1,0 +1,106 @@
+{
+  "servicios": [
+    {
+      "id": 1,
+      "nombre": "Desmontes",
+      "descripcion": "Retiro de árboles, arbustos y raíces para habilitar el terreno.",
+      "imagen": "/img/oruga-implemento-desmonte.jpg",
+      "imagenReferencial": false,
+      "orden": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Romplaneo y nivelación",
+      "descripcion": "Emparejado de la superficie para dejarla lista para su uso.",
+      "imagen": "/img/obra-nivelacion.jpg",
+      "imagenReferencial": false,
+      "orden": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Movimiento de tierras",
+      "descripcion": "Corte, relleno y traslado de tierra según lo que requiera la obra.",
+      "imagen": "",
+      "imagenReferencial": false,
+      "orden": 3
+    },
+    {
+      "id": 4,
+      "nombre": "Apertura de caminos",
+      "descripcion": "Trazado y habilitación de caminos de acceso a predios.",
+      "imagen": "",
+      "imagenReferencial": false,
+      "orden": 4
+    },
+    {
+      "id": 5,
+      "nombre": "Limpieza de terrenos",
+      "descripcion": "Despeje de restos y vegetación para dejar el área limpia.",
+      "imagen": "",
+      "imagenReferencial": false,
+      "orden": 5
+    },
+    {
+      "id": 6,
+      "nombre": "Preparación de terrenos agrícolas",
+      "descripcion": "Acondicionamiento del suelo para siembra y producción.",
+      "imagen": "/img/tractor-verde.jpg",
+      "imagenReferencial": false,
+      "orden": 6
+    }
+  ],
+  "maquinarias": [
+    {
+      "id": 1,
+      "nombre": "Oruga D14",
+      "tipo": "Oruga",
+      "marca": "",
+      "modelo": "D14",
+      "descripcion": "Tractor de orugas para desmontes, nivelación y movimiento de tierras.",
+      "foto": "",
+      "disponibilidad": ""
+    },
+    {
+      "id": 2,
+      "nombre": "Oruga D14",
+      "tipo": "Oruga",
+      "marca": "",
+      "modelo": "D14",
+      "descripcion": "Tractor de orugas para desmontes, nivelación y movimiento de tierras.",
+      "foto": "",
+      "disponibilidad": ""
+    },
+    {
+      "id": 3,
+      "nombre": "Oruga D50",
+      "tipo": "Oruga",
+      "marca": "",
+      "modelo": "D50",
+      "descripcion": "Tractor de orugas para desmontes, nivelación y movimiento de tierras.",
+      "foto": "",
+      "disponibilidad": ""
+    },
+    {
+      "id": 4,
+      "nombre": "Tractor Volvo",
+      "tipo": "Tractor",
+      "marca": "Volvo",
+      "modelo": "",
+      "descripcion": "Tractor agrícola de color azul.",
+      "foto": "",
+      "disponibilidad": ""
+    },
+    {
+      "id": 5,
+      "nombre": "Romplow",
+      "tipo": "Implemento",
+      "marca": "",
+      "modelo": "",
+      "descripcion": "Rastra de discos que arrastra el tractor para preparar el suelo para la siembra.",
+      "foto": "",
+      "disponibilidad": ""
+    }
+  ],
+  "proyectos": [],
+  "cotizaciones": []
+}
