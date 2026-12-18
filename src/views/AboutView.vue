@@ -40,9 +40,9 @@ const valores = [
     <div class="contenedor presentacion">
       <div>
         <span class="antetitulo">Quiénes somos</span>
-        <h2 id="quienes-titulo" class="titulo-seccion">Una empresa familiar de maquinaria pesada</h2>
+        <h2 id="quienes-titulo" class="titulo-seccion">Maquinaria pesada en San Ignacio de Velasco</h2>
         <p class="presentacion__lead">
-          PRESIV S.R.L. es una empresa familiar de San Ignacio de Velasco dedicada a la
+          PRESIV S.R.L. es una empresa de San Ignacio de Velasco dedicada a la
           prestación de servicios con maquinaria pesada: orugas, tractor e implementos
           para desmontar, nivelar y preparar terrenos.
         </p>
