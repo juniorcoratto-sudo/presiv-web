@@ -1,4 +1,4 @@
-// Reglas de validación del formulario de cotización.
+// Reglas de validación de los formularios (cotización y panel administrativo).
 // Cada regla recibe el valor y devuelve un mensaje de error, o '' si está bien.
 // Son funciones puras: no dependen de Vue, así se pueden reutilizar y probar.
 
@@ -34,6 +34,15 @@ export function correoOpcional(valor) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)
     ? ''
     : 'Revise el correo electrónico (ej.: nombre@correo.com).'
+}
+
+// Números como el "orden" de un servicio: enteros de 0 en adelante (vacío = sin error)
+export function enteroNoNegativo(valor, nombreCampo) {
+  if (valor === '' || valor === null || valor === undefined) return ''
+  const numero = Number(valor)
+  return Number.isInteger(numero) && numero >= 0
+    ? ''
+    : `${nombreCampo} debe ser un número entero (0 o más).`
 }
 
 // Devuelve el primer error encontrado entre varias reglas

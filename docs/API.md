@@ -51,6 +51,7 @@ Los campos vacíos (`""`) indican un dato todavía no confirmado; la interfaz no
 **proyectos**: `id`, `nombre`, `ubicacion`, `servicio`, `descripcion`, `fotos` (lista de rutas)
 
 **cotizaciones**: `id`, `nombre`, `telefono`, `correo`, `servicio`, `ubicacion`, `descripcion`, `mensaje`, `estado`, `fecha`
+`estado` puede ser `pendiente` (al crearse), `en-proceso` o `atendida`; el panel lo cambia con `PATCH /cotizaciones/{id}`.
 
 ## Ejemplos
 

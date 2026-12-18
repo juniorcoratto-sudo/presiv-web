@@ -28,6 +28,10 @@ const routes = [
     component: () => import('../layouts/AdminLayout.vue'),
     children: [
       { path: '', name: 'admin', component: () => import('../views/AdminView.vue'), meta: { titulo: 'Panel administrativo' } },
+      { path: 'solicitudes', name: 'admin-solicitudes', component: () => import('../views/admin/AdminSolicitudesView.vue'), meta: { titulo: 'Admin: Solicitudes' } },
+      { path: 'maquinaria', name: 'admin-maquinaria', component: () => import('../views/admin/AdminMaquinariaView.vue'), meta: { titulo: 'Admin: Maquinaria' } },
+      { path: 'servicios', name: 'admin-servicios', component: () => import('../views/admin/AdminServiciosView.vue'), meta: { titulo: 'Admin: Servicios' } },
+      { path: 'proyectos', name: 'admin-proyectos', component: () => import('../views/admin/AdminProyectosView.vue'), meta: { titulo: 'Admin: Proyectos' } },
     ],
   },
 ]

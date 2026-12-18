@@ -280,6 +280,34 @@ a {
   font-size: 1rem;
 }
 
+/* Botón secundario sobre fondo claro (p. ej. "Cancelar") */
+.btn--secundario {
+  border-color: var(--c-tinta);
+  background: transparent;
+  color: var(--c-tinta);
+}
+
+.btn--secundario:hover {
+  background: var(--c-gris);
+}
+
+/* Acciones destructivas (eliminar) */
+.btn--peligro {
+  border-color: #B42318;
+  background: transparent;
+  color: #B42318;
+}
+
+.btn--peligro:hover {
+  background: #B42318;
+  color: var(--c-blanco);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* Aviso temporal en páginas que se completan en etapas posteriores */
 .aviso-desarrollo {
   max-width: 60ch;
