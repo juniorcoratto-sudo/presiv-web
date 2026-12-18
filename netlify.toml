@@ -1,0 +1,21 @@
+# Configuración de publicación en Netlify.
+# Netlify lee este archivo automáticamente al conectar el repositorio de GitHub.
+
+[build]
+  # Comando que genera la versión de producción y carpeta resultante
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 necesita Node 20.19 o superior
+  NODE_VERSION = "22"
+  # VITE_API_URL NO va aquí: se configura en el panel de Netlify
+  # (Site configuration > Environment variables), con la URL pública de la API.
+
+# SPA con Vue Router en modo "history": si alguien abre directamente
+# /maquinaria o recarga la página, Netlify no tiene ese archivo y daría 404.
+# Esta regla entrega siempre index.html y Vue Router muestra la vista correcta.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
