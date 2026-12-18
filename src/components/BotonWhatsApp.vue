@@ -64,10 +64,12 @@ const href = computed(() => enlaceWhatsApp(props.numero, props.mensaje))
   flex: 0 0 auto;
 }
 
+/* bottom: 84px deja libre la esquina inferior, donde el plan gratuito de Netlify
+   muestra su etiqueta "Powered by Netlify" (si no, tapaba este botón). */
 .whatsapp--flotante {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 84px;
   z-index: 40;
   width: 60px;
   height: 60px;
