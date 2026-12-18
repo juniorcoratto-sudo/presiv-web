@@ -154,6 +154,13 @@ a {
   padding-block: var(--esp-6);
 }
 
+/* flow-root evita que el margen del primer hijo "se escape" y mueva el contenedor.
+   Sin esto, al cambiar "Cargando…" por la lista de la API, todo el bloque saltaba
+   32 px (Lighthouse lo medía como desplazamiento de diseño, CLS). */
+.seccion > .contenedor {
+  display: flow-root;
+}
+
 .seccion--gris {
   background: var(--c-gris);
 }

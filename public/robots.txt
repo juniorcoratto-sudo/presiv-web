@@ -1,0 +1,4 @@
+# Permite que los buscadores indexen el sitio público.
+# El panel administrativo no tiene interés para los buscadores.
+User-agent: *
+Disallow: /admin

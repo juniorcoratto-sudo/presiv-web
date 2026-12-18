@@ -16,7 +16,7 @@ defineEmits(['reintentar'])
 </script>
 
 <template>
-  <div v-if="cargando" class="estado" role="status">
+  <div v-if="cargando" class="estado estado--cargando" role="status">
     <span class="estado__giro" aria-hidden="true"></span>
     <span>{{ textoCargando }}</span>
   </div>
@@ -47,6 +47,12 @@ defineEmits(['reintentar'])
   border: 1px solid var(--c-borde);
   border-left: 6px solid var(--c-acero);
   color: var(--c-tinta);
+}
+
+/* Mientras carga se reserva espacio, para que lo que está debajo (y el pie de página)
+   no aparezca en pantalla y luego sea empujado hacia abajo cuando llegan los datos. */
+.estado--cargando {
+  margin-bottom: 45vh;
 }
 
 .estado--error {
